@@ -80,8 +80,8 @@ class Recommender:
 
 def load_songs(csv_path: str) -> List[Dict]:
     """
-    Loads songs from a CSV file.
-    Required by src/main.py
+    Loads songs from a CSV file and returns them as a list of dicts.
+    Numeric fields are explicitly cast from str because csv.DictReader reads every value as a string.
     """
     import csv
     songs = []
@@ -100,7 +100,8 @@ def load_songs(csv_path: str) -> List[Dict]:
 
 def _score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str], str]:
     """
-    Strategy A — Genre-First scoring.
+    Scores a song against user preferences using weighted attribute matching.
+    Weights: genre (0.35), mood (0.25), energy (0.20), valence (0.10), danceability (0.10).
     Returns (total_score, reasons_list, explanation_string).
     """
     score = 0.0
@@ -146,8 +147,8 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
 
 def recommend_songs(user_prefs: Dict, songs: List[Dict], k: int = 5) -> List[Tuple[Dict, float, str]]:
     """
-    Functional implementation of the recommendation logic.
-    Required by src/main.py
+    Scores every song against user_prefs and returns the top k matches.
+    Each result is a (song_dict, score, reasons) tuple, sorted by score descending.
     """
     scored = []
     for song in songs:
